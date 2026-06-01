@@ -1,0 +1,266 @@
+/* === 全体のベース設定（漆黒の闇をベースに） === */
+body {
+    font-family: 'Consolas', 'Courier New', Arial, sans-serif; /* マニアックなフォントに変更 */
+    background-color: #0b0f12; /* 超濃いダークグレー */
+    margin: 0;
+    padding: 0;
+    color: #c4cbd4; /* 読みやすい少し薄いグレー */
+}
+
+/* ヘッダーとナビゲーション */
+header {
+    background-color: #12181d; /* 背景より一段明るいダーク */
+    border-bottom: 2px solid #1b262f;
+    padding: 15px 0;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+.nav-container {
+    max-width: 800px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 20px;
+}
+.logo {
+    font-size: 20px;
+    font-weight: bold;
+    color: #ffffff; /* 🟢緑から「純白」に変更してソリッドに */
+    letter-spacing: 1px;
+}
+.sub-title {
+    font-size: 14px;
+    color: #627280;
+    margin-left: 10px;
+}
+
+/* メインコンテンツの枠（浮き出るダークカード風） */
+.container {
+    max-width: 600px;
+    background: #12181d;
+    margin: 30px auto;
+    padding: 30px;
+    border-radius: 8px;
+    border: 1px solid #1b262f;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+}
+
+/* 見出しのスタイル */
+h2 {
+    color: #ffffff;
+    font-size: 20px;
+    border-left: 4px solid #ffffff; /* 🟢左側のラインを「白」にして引き締め */
+    padding-left: 10px;
+    margin-top: 0;
+    margin-bottom: 20px;
+}
+h3 {
+    color: #ffffff;
+    font-size: 16px;
+    margin-bottom: 15px;
+}
+
+/* 作戦一覧のカード（ステルスブラック風） */
+.mission-list {
+    margin-top: 20px;
+}
+.mission-card {
+    background: #172026;
+    border: 1px solid #22313d;
+    border-radius: 6px;
+    padding: 15px 20px;
+    margin-bottom: 12px;
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    transition: 0.2s;
+}
+.mission-card:hover {
+    border-color: #ffffff; /* 🟢ホバーで「白く」ハイライト */
+    background: #1c2830;
+    transform: translateY(-2px);
+}
+.mission-date {
+    font-size: 12px;
+    color: #627280;
+    display: block;
+    margin-bottom: 4px;
+}
+.mission-card h3 {
+    margin: 0;
+    font-size: 15px;
+    color: #e4e7eb;
+}
+.arrow {
+    color: #627280;
+}
+
+/* 戻るボタン */
+.back-btn {
+    background: none;
+    border: none;
+    color: #ffffff; /* 🟢ボタン文字を「白」に変更 */
+    cursor: pointer;
+    font-weight: bold;
+    padding: 0;
+    margin-bottom: 20px;
+}
+.back-btn:hover { text-decoration: underline; }
+
+/* タイムスケジュール枠 */
+.schedule-box {
+    background: #172026;
+    padding: 15px 20px;
+    border-radius: 6px;
+    margin-bottom: 25px;
+    border: 1px solid #22313d;
+}
+.schedule-box ul {
+    padding-left: 20px;
+    margin: 10px 0 0 0;
+}
+.schedule-box li {
+    margin-bottom: 8px;
+    font-size: 14px;
+    color: #c4cbd4;
+}
+.schedule-box strong {
+    color: #ffffff; /* 🟢時間を「白」で強調 */
+}
+
+/* 詳細切り替えボタンのグリッド */
+.menu-grid {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 25px;
+}
+.menu-btn {
+    flex: 1;
+    border: 1px solid #22313d;
+    padding: 12px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: bold;
+    font-size: 14px;
+    transition: 0.2s;
+}
+/* 各ボタンの配色をダーク調に調整 */
+.menu-btn.btn-blue { background: #1a2a3a; color: #5dade2; border-color: #2874a6; }
+.menu-btn.btn-blue:hover { background: #21374e; }
+
+/* 🟢旧btn-greenから「btn-white（モノトーン仕様）」へ変更 */
+.menu-btn.btn-green { background: #222a30; color: #ffffff; border-color: #435261; }
+.menu-btn.btn-green:hover { background: #2f3a44; }
+
+/* 共通アクションボタン（送信など） */
+.btn {
+    display: block;
+    width: 100%;
+    border: none;
+    padding: 14px;
+    font-size: 16px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: 0.2s;
+}
+.btn-blue { background-color: #2980b9; color: white; }
+.btn-blue:hover { background-color: #3498db; }
+
+/* 🟢メインの決定ボタンも、緑から重厚感のある「ソリッドホワイト」に変更 */
+.btn-green { background-color: #ffffff; color: #0b0f12; }
+.btn-green:hover { background-color: #e4e7eb; }
+
+/* タブコンテンツの表示制御 */
+.page-content, .detail-section { display: none; }
+.page-content.active, .detail-section.active { display: block; }
+
+/* アンケート項目 */
+.question {
+    font-weight: bold;
+    font-size: 16px;
+    margin-bottom: 15px;
+    color: #ffffff;
+}
+.option-label {
+    display: block;
+    background: #172026;
+    padding: 14px;
+    margin-bottom: 10px;
+    border-radius: 6px;
+    cursor: pointer;
+    border: 1px solid #22313d;
+    transition: 0.2s;
+}
+.option-label:hover {
+    background: #1c2830;
+    border-color: #435261;
+}
+input[type="radio"] {
+    margin-right: 10px;
+    transform: scale(1.2);
+    accent-color: #ffffff; /* 🟢ラジオボタンのチェック色も「白」に統一 */
+}
+
+/* 入力フォーム類 */
+.form-group {
+    margin-bottom: 15px;
+}
+.form-group label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: bold;
+    color: #ffffff;
+}
+.form-group select, .form-group input {
+    width: 100%;
+    padding: 12px;
+    background-color: #172026;
+    border: 1px solid #22313d;
+    border-radius: 6px;
+    color: white;
+    box-sizing: border-box;
+}
+.form-group select:focus, .form-group input:focus {
+    border-color: #ffffff; /* 🟢フォーカス時も「白」に */
+    outline: none;
+}
+
+/* 投票結果表示（通常ユーザー用） */
+/* 🟢緑の背景から、闇に溶け込むダークグレー枠に変更 */
+.result-box {
+    margin-top: 20px;
+    padding: 15px;
+    background: #1c252e;
+    border: 1px solid #34495e;
+    border-radius: 6px;
+}
+.result-box.hide { display: none; }
+
+/* 管理者確認パネル（警告・重要風イエローオレンジ） */
+.admin-box {
+    margin-top: 25px;
+    background: #241c0f;
+    border: 1px solid #d35400;
+    padding: 15px;
+    border-radius: 6px;
+}
+.admin-box h4 {
+    margin: 0 0 10px 0;
+    color: #e67e22;
+    letter-spacing: 1px;
+}
+
+/* 共通バッジ */
+.badge {
+    padding: 5px 12px;
+    border-radius: 4px;
+    font-size: 12px;
+    font-weight: bold;
+}
+/* 🟢ステータスOKの緑を、落ち着いたモノトーン調に変更 */
+.status-ok { background: #242f38; color: #ffffff; border: 1px solid #435261; }
+.status-ng { background: #2c1515; color: #e74c3c; border: 1px solid #c0392b; }

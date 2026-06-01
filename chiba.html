@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>千葉遠征</title>
+    <link rel="stylesheet" href="chiba.css">
+</head>
+<body>
+
+    <header>
+        <div class="nav-container">
+            <a href="main.html" class="logo" style="text-decoration: none; color: #ffffff;">O.R.C.A. System</a>
+            <span class="sub-title">| Product Catalog</span>
+        </div>
+    </header>
+
+    <main class="container">
+        
+        <a href="main.html" class="back-btn">⬅ 一覧に戻る</a>
+        
+        <h2>千葉遠征</h2>
+
+        <p style="font-weight: bold; color: #ff4d4d; margin-bottom: 20px;">日にち: 2027/10/9~2027/10/11</p>
+
+        <div class="schedule-box">
+            <h3>タイムスケジュール</h3>
+            <ul>
+                <li><strong>未定</strong> 未定</li>
+            </ul>
+        </div>
+
+        <form id="rentalForm" action="https://api.staticforms.xyz/submit" method="post">
+            
+            <input type="hidden" name="accessKey" value="YOUR_ACCESS_KEY_HERE">
+            <input type="hidden" name="subject" value="【O.R.C.A.】レンタル兵装の申請届">
+            <input type="hidden" name="redirectTo" value="">
+
+            <section style="margin-top: 40px;">
+               
+               
+                
+                <div class="form-group" style="margin-bottom: 25px;">
+                    <label style="display:block; margin-bottom:8px; font-weight:bold; color:#ffffff;">申請者名（コードネームなど）</label>
+                      <h3>氏名</h3>
+                    <input type="text" name="name" placeholder="長木　秋馬" required style="width: 100%; padding: 12px; background-color: #172026; border: 1px solid #22313d; border-radius: 6px; color: white; box-sizing: border-box;">
+                </div>
+ <h3>レンタル希望エアガン</h3>
+                <div class="options">
+                    
+                    
+                    <label class="option-label">
+                        <input type="radio" name="message" value="MP5（サブマシンガン）" required> 
+                        <div class="img-wrapper">
+                            <img src="MP5.jpg" alt="MP5" class="option-img">
+                        </div>
+                        <div class="text-wrapper">
+                            <span class="gun-title">MP5 シリーズ</span>
+                            <span class="gun-desc">取り回しに優れた傑作サブマシンガン。近接戦闘（CQB）で圧倒的なタフさを誇る。</span>
+                            <div class="price-area">
+                                <span class="price-text">レンタル価格：<span class="price-dummy">￥3500</span></span>
+                            </div>
+                        </div>
+                    </label>
+
+                    <label class="option-label">
+                        <input type="radio" name="message" value="SOPMOD M4（アサルトライフル）"> 
+                        <div class="img-wrapper">
+                            <img src="ソップモッドM4.jpg" alt="ソップモッドM4" class="option-img">
+                        </div>
+                        <div class="text-wrapper">
+                            <span class="gun-title">SOPMOD M4</span>
+                            <span class="gun-desc">あらゆる戦況に対応する万能アサルトライフル。拡張性が非常に高く次世代の主力兵装。</span>
+                            <div class="price-area">
+                                <span class="price-text">レンタル価格：<span class="price-dummy">￥3500</span></span>
+                            </div>
+                        </div>
+                    </label>
+
+                </div>
+                
+                <button type="submit" class="btn btn-blue" style="margin-top: 20px;">送信する</button>
+
+                <div id="adminArea" class="admin-box" style="visibility: hidden; margin-top: 25px;">
+                    <h4 style="margin:0 0 5px 0;">要求データ受信ログ</h4>
+                    <p style="margin:0;">【選択中兵装】: <strong id="userChoice" style="color:#ff4d4d;"></strong></p>
+                </div>
+            </section>
+        </form>
+
+        <hr style="margin: 40px 0; border: 0; border-top: 1px solid #22313d;">
+    </main>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", function() {
+            // 送信後に自動で元のページに戻ってくるための処理
+            const currentUrl = window.location.href;
+            document.querySelector('input[name="redirectTo"]').value = currentUrl;
+
+            // ラジオボタンを選択した時に画面のログを仮連動させる処理
+            const radios = document.querySelectorAll('input[name="message"]');
+            const adminArea = document.getElementById('adminArea');
+            const userChoice = document.getElementById('userChoice');
+
+            radios.forEach(radio => {
+                radio.addEventListener('change', function() {
+                    userChoice.innerText = this.value;
+                    adminArea.style.visibility = "visible";
+                });
+            });
+        });
+    </script>
+</body>
+</html>
